@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dalgalanan Mektup</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fffbe9;
+  overflow: hidden;
+  font-family: "Georgia", serif;
+}
+
+/* Uçuşan çiçekler */
+.flower {
+  position: absolute;
+  font-size: 24px;
+  animation: float 10s linear infinite;
+  opacity: 0.8;
+}
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+/* Zarf */
+.envelope {
+  position: relative;
+  width: 90vw;
+  max-width: 460px;
+  height: 60vh;
+  max-height: 300px;
+  background: #e0c3f7;
+  border: 2px solid #7b1fa2;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  /* overflow: hidden; */ /* kaldırıldı */
+  border-radius: 6px;
+  z-index: 10;
+}
+
+/* Alt kısım */
+.envelope::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  background: #d1a7f5;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  z-index: 1;
+}
+
+/* Kapak (flap) */
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  background: #b36de2;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transition: transform 1s ease;
+  transform-origin: top;
+  z-index: 5;
+}
+
+/* Kağıt (eski, lekeli, dalgalı, sallanan) */
+.paper {
+  position: absolute;
+  top: 70%;
+  left: 5%;
+  width: 90%;
+  min-height: 200%;
+  background: linear-gradient(135deg, #f7e6c7 0%, #f2d9a4 40%, #f7e6c7 70%, #f4d8a0 100%);
+  border: 1px solid #d1b27c;
+  padding: 20px;
+  box-sizing: border-box;
+  font-size: 4vw;
+  line-height: 1.6;
+  font-family: "Dancing Script", cursive;
+  border-radius: 6px;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.1), 0 5px 20px rgba(0,0,0,0.25);
+  overflow: visible;
+  z-index: 20; /* zarfın üstünde */
+  transform: rotate(-1deg) scale(0.95);
+  transition: top 1.5s ease, transform 1.5s ease;
+  background-image: radial-gradient(rgba(0,0,0,0.02) 1px, transparent 1px);
+  background-size: 15px 15px;
+}
+.paper p { margin: 0; white-space: pre-line; font-size: 4vw; }
+
+/* Dalgalanma animasyonu */
+@keyframes wave {
+  0% { transform: rotate(-1deg) translateX(0); }
+  25% { transform: rotate(1deg) translateX(2%); }
+  50% { transform: rotate(-1deg) translateX(0); }
+  75% { transform: rotate(1deg) translateX(-2%); }
+  100% { transform: rotate(-1deg) translateX(0); }
+}
+
+/* Hafif sallanma animasyonu */
+@keyframes sway {
+  0% { transform: rotate(0deg) translateX(0); }
+  20% { transform: rotate(1deg) translateX(1%); }
+  40% { transform: rotate(-1deg) translateX(-1%); }
+  60% { transform: rotate(1deg) translateX(1%); }
+  80% { transform: rotate(-1deg) translateX(-1%); }
+  100% { transform: rotate(0deg) translateX(0); }
+}
+
+/* Açılma */
+.envelope.open .flap { transform: rotateX(180deg); }
+.envelope.open .paper {
+  top: -50%;
+  transform: rotate(0deg) scale(1);
+  animation: wave 2s ease infinite, sway 3s ease-in-out infinite;
+}
+
+/* Mühür */
+.seal {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18vw;
+  max-width: 90px;
+  height: 18vw;
+  max-height: 90px;
+  background: radial-gradient(circle at 30% 30%, #b71c1c, #6a0000);
+  border-radius: 50%;
+  box-shadow: inset -5px -5px 12px rgba(255,200,200,0.5),
+              inset 5px 5px 15px rgba(0,0,0,0.4),
+              0 5px 12px rgba(0,0,0,0.6);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 6vw;
+  color: #fff;
+  font-weight: bold;
+  transition: transform 0.3s, opacity 0.5s;
+  z-index: 20;
+}
+.seal.stage1 { transform: scale(0.95) rotate(-5deg); background: #8b0000; }
+.seal.stage2 { transform: scale(0.9) rotate(8deg); background: #5c0000; }
+.seal.broken { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="envelope">
+  <div class="flap"></div>
+  <div class="paper">
+    <p>
+Bu Ayrılık, En Güzel Mektubum Olsun
+Ansızın kesişecek gene yollarımız, inanıyorum. Kaç sene sonra, kestiremiyorum. Hiç beklemediğim bir Çarşamba, hiç ummadığım bir kasım, hiç tahmin etmediğim bir sonbaharda. Ya da bir cumartesi sabahı, Akdeniz'e açılan bir şehirde...
+
+Yan-yana eskittiğimiz günlerimiz, geri gelecek ve ben gene sana masal okuyacağım. Ömrümüz azalacak, hayallerimiz çoğalacak. İsmimiz ne dost olacak, ne düşman. Sen gene yaralı olacaksın, ben gene yarana merhem. Ellerin belki daha yaşlanmış olacak ve parmakların kalemi tutarken titreyecek. Gözlerine bakmadan kalemi tutmana yardım edeceğim, her gecenin şiirini birlikte yazacağız. Hasta gecelerin olacak, iliklerini sızlatacak belki ağrılar. Senin canın yandıkça, benim daha çok canım yanacak, susacağım. Sen terleyeceksin, pencereleri açacağım; sen üşüyeceksin üzerine kat kat battaniyeler örteceğim. Uykun gelecek, gözlerini kapayacaksın ve ansızın ayak seslerime uyanacaksın. Başına bir bardak ılık su bırakmadan, üzerini örtmeden, yalnızlığının kanayan tarafına merhem olmadan ayrılmayacağım.
+
+Gözlerin daha dolu olacak o günlerde, biliyorum. Kim bilir ne acıları taşıyacak kirpiklerin. Kim bilir ne feryatları susacak dudaklarının kuru yanları. Sen en güzel dost, sen en huysuz kız çocuğu, sen en naif ayrılık, sen en tatlı geçmişsin. Şimdi kalbine iyi bak.
+    </p>
+  </div>
+  <div class="seal" onclick="crackSeal()">✦</div>
+</div>
+
+<script>
+let cracks = 0;
+function crackSeal() {
+  const seal = document.querySelector(".seal");
+  const envelope = document.querySelector(".envelope");
+  cracks++;
+  if (cracks === 1) seal.classList.add("stage1");
+  else if (cracks === 2) {
+    seal.classList.remove("stage1");
+    seal.classList.add("stage2");
+  } else if (cracks === 3) {
+    seal.classList.remove("stage2");
+    seal.classList.add("broken");
+    envelope.classList.add("open");
+  }
+}
+
+// Çiçekler
+const flowers = ["🌸","🌺","🌼","💮","🌹"];
+for (let i = 0; i < 25; i++) {
+  const flower = document.createElement("div");
+  flower.className = "flower";
+  flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+  flower.style.left = Math.random() * 100 + "vw";
+  flower.style.animationDuration = (8 + Math.random() * 8) + "s";
+  flower.style.fontSize = (16 + Math.random() * 20) + "px";
+  document.body.appendChild(flower);
+}
+</script>
+</body>
+</html>
